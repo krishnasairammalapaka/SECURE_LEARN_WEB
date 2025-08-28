@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureLearn - Cybersecurity Education</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">Secure<span style="color: white">Learn</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button class="download-btn" id="downloadBtn">
+                    <i class="fas fa-shield-alt"></i> Download App
+                </button></li>
+            </ul>
+            <div class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="menu-overlay"></div>
+
+    <div class="hero" id="home">
+        <div class="digital-pattern"></div>
+        <h1><i class="fas fa-lock"></i> Master Cybersecurity Skills</h1>
+        <p>Learn essential security concepts and practices with our industry-leading courses</p>
+        <button><i class="fas fa-play"></i> Start Learning Today</button>
+    </div>
+
+    <section id="courses">
+        <h2><i class="fas fa-graduation-cap"></i> Popular Courses</h2>
+        <div class="course-container">
+            <div class="card">
+                <!-- <img src="https://via.placeholder.com/300x150/111927/00e6a9?text=Network+Security" alt="Network Security"> -->
+                <div class="card-content">
+                    <h3>Network Security Fundamentals</h3>
+                    <p>Learn how to secure networks against common threats and vulnerabilities.</p>
+                    <button><i class="fas fa-eye"></i> View Course</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://via.placeholder.com/300x150/111927/00e6a9?text=Ethical+Hacking" alt="Ethical Hacking">
+                <div class="card-content">
+                    <h3>Ethical Hacking</h3>
+                    <p>Master the art of finding and fixing security vulnerabilities.</p>
+                    <button><i class="fas fa-eye"></i> View Course</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2><i class="fas fa-list-check"></i> Platform Features</h2>
+        <ul>
+            <li>Interactive learning experiences with real-world cyber scenarios</li>
+            <li>Hands-on virtual labs in secure sandbox environments</li>
+            <li>Industry expert instructors from top security firms</li>
+            <li>Certification preparation for CompTIA, CISSP, CEH and more</li>
+            <li>Community support forums with security professionals</li>
+        </ul>
+        
+        <div class="app-download-section">
+            <h3>Try our Mobile App</h3>
+            <p>Get full access to our courses on the go with our dedicated mobile application.</p>
+            <button class="app-download-btn" id="secondaryDownloadBtn">
+                <i class="fas fa-download"></i> Download APK
+            </button>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2><i class="fas fa-info-circle"></i> About SecureLearn</h2>
+        <p>SecureLearn is dedicated to providing high-quality cybersecurity education to students, professionals, and organizations. Our mission is to make security knowledge accessible to everyone in an increasingly digital world.</p>
+        <p>Founded by cybersecurity experts with over 30 years of combined experience in the field, we provide practical, hands-on training that prepares you for real-world security challenges.</p>
+    </section>
+
+    <section id="contact">
+        <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+        <p>Have questions or need assistance? Reach out to our security experts.</p>
+        <button><i class="fas fa-paper-plane"></i> Send Message</button>
+    </section>
+
+    <footer>
+        <p><i class="fas fa-shield-alt"></i> &copy; 2023 SecureLearn. All rights reserved. | <a href="#" style="color:#00e6a9">Privacy Policy</a> | <a href="#" style="color:#00e6a9">Terms of Service</a></p>
+    </footer>
+
+    <!-- Download modal for feedback -->
+    <div id="downloadModal" class="download-feedback" style="display: none;">
+        <div class="download-modal">
+            <p><i class="fas fa-check-circle"></i> Download started!</p>
+            <p>Your download should begin automatically.</p>
+            <p class="small">If download doesn't start, <a href="#" id="directDownloadLink">click here</a>.</p>
+            <button id="closeModalBtn" class="close-modal-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Mobile navigation toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        const navItems = document.querySelectorAll('.nav-links li');
+        const menuOverlay = document.querySelector('.menu-overlay');
+        
+        mobileMenu.addEventListener('click', () => {
+            // Toggle navigation
+            navLinks.classList.toggle('nav-active');
+            menuOverlay.classList.toggle('active');
+            
+            // Animate links
+            navItems.forEach((link, index) => {
+                if (link.style.animation) {
+                    link.style.animation = '';
+                } else {
+                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                }
+            });
+            
+            // Burger animation
+            mobileMenu.classList.toggle('toggle');
+        });
+        
+        // Close menu when overlay is clicked
+        menuOverlay.addEventListener('click', () => {
+            navLinks.classList.remove('nav-active');
+            menuOverlay.classList.remove('active');
+            mobileMenu.classList.remove('toggle');
+            
+            navItems.forEach(link => {
+                link.style.animation = '';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add subtle digital background animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create a matrix-like effect on hover on the hero section
+            const hero = document.querySelector('.hero');
+            
+            hero.addEventListener('mousemove', function(e) {
+                // Create digital particle effect on mouse move
+                const particle = document.createElement('span');
+                const size = Math.random() * 5 + 1;
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.position = 'absolute';
+                particle.style.background = '#00e6a9';
+                particle.style.borderRadius = '50%';
+                particle.style.opacity = Math.random() * 0.5;
+                particle.style.left = e.offsetX + 'px';
+                particle.style.top = e.offsetY + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '0';
+                
+                hero.appendChild(particle);
+                
+                setTimeout(function() {
+                    particle.style.opacity = '0';
+                    setTimeout(function() {
+                        hero.removeChild(particle);
+                    }, 300);
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add subtle digital background animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create a matrix-like effect on hover on the hero section
+            const hero = document.querySelector('.hero');
+            
+            hero.addEventListener('mousemove', function(e) {
+                // Create digital particle effect on mouse move
+                const particle = document.createElement('span');
+                const size = Math.random() * 5 + 1;
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.position = 'absolute';
+                particle.style.background = '#00e6a9';
+                particle.style.borderRadius = '50%';
+                particle.style.opacity = Math.random() * 0.5;
+                particle.style.left = e.offsetX + 'px';
+                particle.style.top = e.offsetY + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '0';
+                
+                hero.appendChild(particle);
+                
+                setTimeout(function() {
+                    particle.style.opacity = '0';
+                    setTimeout(function() {
+                        hero.removeChild(particle);
+                    }, 300);
+                }, 800);
+            });
+        });
+
+        // Check for device orientation changes and adjust accordingly
+        window.addEventListener('orientationchange', function() {
+            if (navLinks.classList.contains('nav-active')) {
+                toggleMenu();
+            }
+            
+            // Force re-layout after orientation change
+            setTimeout(function() {
+                window.scrollTo(0, window.scrollY + 1);
+                window.scrollTo(0, window.scrollY - 1);
+            }, 300);
+        });
+        
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768 && navLinks.classList.contains('nav-active')) {
+                toggleMenu();
+            }
+        });
+        
+        // Fix vh unit issues on mobile browsers
+        function setMobileHeight() {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        
+        // Set initial height
+        setMobileHeight();
+        
+        // Reset on resize and orientation change
+        window.addEventListener('resize', setMobileHeight);
+        window.addEventListener('orientationchange', setMobileHeight);
+    </script>
+</body>
+</html>

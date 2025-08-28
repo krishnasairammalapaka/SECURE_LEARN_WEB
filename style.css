@@ -1,0 +1,669 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0a0e17;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+}
+header {
+    background: #111927;
+    color: #fff;
+    padding: 1rem 1rem 0.5rem 1rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 230, 169, 0.15);
+}
+section {
+    margin: 2rem auto;
+    max-width: 700px;
+    background: #151f30;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 230, 169, 0.1);
+    padding: 1.5rem;
+    border-left: 3px solid #00e6a9;
+}
+ul {
+    padding-left: 1.2rem;
+}
+ul li {
+    margin-bottom: 8px;
+    position: relative;
+}
+ul li::before {
+    content: '→';
+    color: #00e6a9;
+    font-weight: bold;
+    display: inline-block;
+    margin-right: 10px;
+}
+button {
+    background: #00e6a9;
+    color: #0a0e17;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(0, 230, 169, 0.4);
+}
+button:hover {
+    background: #00f7b5;
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 230, 169, 0.7);
+}
+footer {
+    text-align: center;
+    padding: 1rem;
+    background: #111927;
+    color: #a0a0a0;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    border-top: 1px solid #00e6a9;
+}
+
+/* Navbar Styling */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 2rem;
+    background-color: #111927;
+    transition: all 0.3s ease;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #00e6a9;
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(0, 230, 169, 0.4);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    margin-left: 1.5rem;
+}
+
+.nav-links li::before {
+    display: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #00e6a9;
+}
+
+/* Underline effect for nav links */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #00e6a9;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 5px #00e6a9;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.download-btn {
+    background-color: transparent;
+    color: #00e6a9;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    border: 1px solid #00e6a9;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(0, 230, 169, 0.2);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.download-btn:hover {
+    background-color: #00e6a9;
+    color: #111927;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 230, 169, 0.5);
+}
+
+.mobile-menu {
+    display: none;
+    cursor: pointer;
+}
+
+.mobile-menu div {
+    width: 25px;
+    height: 3px;
+    background-color: #00e6a9;
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hero section */
+.hero {
+    background: linear-gradient(135deg, #111927 0%, #0c151e 100%);
+    color: white;
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #00e6a9;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(0, 230, 169, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(0, 230, 169, 0.05) 0%, transparent 50%);
+    z-index: 0;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 15px rgba(0, 230, 169, 0.5);
+    position: relative;
+    z-index: 1;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    color: #b0b0b0;
+    position: relative;
+    z-index: 1;
+}
+
+.hero button {
+    position: relative;
+    z-index: 1;
+}
+
+/* Card effects */
+.course-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card {
+    flex: 1 1 300px;
+    max-width: 350px;
+    min-width: 250px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #1a293d;
+    background: #192235;
+    position: relative;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e6a9, transparent);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 230, 169, 0.15);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-bottom: 1px solid #1a293d;
+}
+
+.card-content {
+    padding: 1.2rem;
+}
+
+.card-content h3 {
+    color: #00e6a9;
+    margin-top: 0;
+}
+
+.card-content p {
+    color: #b0b0b0;
+}
+
+/* Section headers */
+section h2 {
+    color: #00e6a9;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 3px;
+    background: #00e6a9;
+    border-radius: 2px;
+}
+
+/* Responsive styles - Enhanced */
+@media screen and (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        right: 0;
+        height: 100vh;
+        top: 0;
+        background-color: rgba(17, 25, 39, 0.98);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        transform: translateX(100%);
+        transition: transform 0.4s ease-in-out;
+        z-index: 999;
+        border-left: 1px solid #00e6a9;
+        padding-top: 60px;
+    }
+    
+    .nav-links li {
+        opacity: 0;
+        margin: 1.5rem 0;
+    }
+    
+    .mobile-menu {
+        display: block;
+        position: relative;
+        z-index: 1000;
+    }
+    
+    .nav-active {
+        transform: translateX(0%);
+        box-shadow: -5px 0 15px rgba(0, 230, 169, 0.2);
+    }
+    
+    /* Adjust hero section for mobile */
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+        padding: 0 15px;
+    }
+    
+    /* Adjust sections for mobile */
+    section {
+        margin: 1.5rem 15px;
+        padding: 1.2rem;
+    }
+    
+    /* Fix button size on mobile */
+    button {
+        width: auto;
+        padding: 0.7rem 1.2rem;
+    }
+    
+    /* Fix the navbar logo on mobile */
+    nav {
+        padding: 0.5rem 1rem;
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+    }
+    
+    /* Improved hamburger animation */
+    .toggle .line1 {
+        transform: rotate(-45deg) translate(-5px, 6px);
+        background-color: #00e6a9;
+    }
+    
+    .toggle .line2 {
+        opacity: 0;
+    }
+    
+    .toggle .line3 {
+        transform: rotate(45deg) translate(-5px, -6px);
+        background-color: #00e6a9;
+    }
+    
+    /* Fix card layout on mobile */
+    .card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+    
+    /* Fix footer on mobile */
+    footer {
+        padding: 1rem 15px;
+    }
+    
+    footer p {
+        font-size: 0.85rem;
+    }
+    
+    footer a {
+        display: inline-block;
+        margin: 0 5px;
+    }
+    
+    /* Ensure mobile nav links don't have bullets */
+    .nav-links li::before {
+        display: none;
+    }
+    
+    /* Ensure download button displays properly on mobile */
+    .download-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .app-download-section {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+    }
+    
+    .app-download-btn {
+        width: 100%;
+        padding: 0.7rem 1.2rem;
+    }
+}
+
+/* Small mobile devices */
+@media screen and (max-width: 480px) {
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+    
+    .hero p {
+        font-size: 0.9rem;
+    }
+    
+    section h2 {
+        font-size: 1.4rem;
+    }
+    
+    .nav-links li {
+        margin: 1.2rem 0;
+    }
+    
+    .download-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Ensure buttons don't overflow on small screens */
+    button {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+/* Animation for mobile menu links */
+@keyframes navLinkFade {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Add overlay when mobile menu is active */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Fix any scroll issues during mobile navigation */
+body.menu-open {
+    overflow: hidden;
+}
+
+/* App download section styling */
+.app-download-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(0, 230, 169, 0.2);
+    text-align: center;
+}
+
+.app-download-section h3 {
+    color: #00e6a9;
+    margin-bottom: 0.5rem;
+}
+
+.app-download-section p {
+    margin-bottom: 1rem;
+    color: #b0b0b0;
+}
+
+.app-download-btn {
+    background: linear-gradient(135deg, #00e6a9 0%, #00c38d 100%);
+    color: #0a0e17;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(0, 230, 169, 0.4);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.app-download-btn:hover {
+    background: linear-gradient(135deg, #00f7b5 0%, #00d499 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 230, 169, 0.7);
+}
+
+/* Download feedback styling */
+.download-feedback {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1100;
+    opacity: 1;
+    transition: opacity 0.5s;
+}
+
+.download-modal {
+    background-color: #151f30;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 3px solid #00e6a9;
+    text-align: center;
+    max-width: 90%;
+    box-shadow: 0 0 20px rgba(0, 230, 169, 0.3);
+}
+
+.download-modal p {
+    margin: 0.5rem 0;
+}
+
+.download-modal i {
+    color: #00e6a9;
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+.download-modal .small {
+    font-size: 0.85rem;
+    color: #b0b0b0;
+}
+
+.download-modal a {
+    color: #00e6a9;
+    text-decoration: underline;
+}
+
+.close-modal-btn {
+    background-color: transparent;
+    color: #00e6a9;
+    border: 1px solid #00e6a9;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+.close-modal-btn:hover {
+    background-color: #00e6a9;
+    color: #151f30;
+}
+
+@media screen and (max-width: 768px) {
+    /* Navbar adjustments */
+    .nav-links {
+        padding-top: 70px;
+    }
+    
+    .nav-links li {
+        margin: 1.2rem 0;
+        opacity: 1;
+        animation: navLinkFade 0.5s ease forwards;
+    }
+    
+    /* Hero section adjustments */
+    .hero {
+        padding: 4rem 2rem;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero p {
+        font-size: 1.1rem;
+    }
+    
+    /* Section adjustments */
+    section {
+        margin: 1.5rem 10px;
+        padding: 1.2rem;
+    }
+    
+    /* Button adjustments */
+    button {
+        padding: 0.7rem 1.2rem;
+    }
+    
+    /* Logo adjustments */
+    .logo {
+        font-size: 1.4rem;
+    }
+    
+    /* Hamburger menu adjustments */
+    .mobile-menu {
+        display: block;
+    }
+    
+    .toggle .line1 {
+        transform: rotate(45deg) translate(5px, 6px);
+    }
+    
+    .toggle .line2 {
+        opacity: 1;
+    }
+    
+    .toggle .line3 {
+        transform: rotate(-45deg) translate(5px, -6px);
+    }
+    
+    /* Card adjustments */
+    .card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+    
+    /* Footer adjustments */
+    footer {
+        padding: 1rem 10px;
+    }
+    
+    footer p {
+        font-size: 0.9rem;
+    }
+    
+    /* App download section adjustments */
+    .app-download-section {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+    }
+    
+    .app-download-btn {
+        width: 100%;
+        padding: 0.7rem 1.2rem;
+    }
+    
+    .download-modal {
+        padding: 1.2rem;
+        width: 85%;
+    }
+}
